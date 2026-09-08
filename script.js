@@ -334,14 +334,15 @@ function displayCart() {
         cartItem.classList.add("cart-item");
 
 
-        // Mengisi div dengan tampilan HTML
+        // Mengisi div dengan tampilan HTML.
+        // Mengamankan nama barang sebelum ditampilkan.
+        // Menampilkan nama barang, jumlah, harga, dan subtotal.
+        // Menyediakan tombol untuk mengedit dan menghapus barang.
         cartItem.innerHTML = `
-
             <div class="product-info">
 
                 <div class="product-name">
 
-                    // Mengamankan nama barang sebelum ditampilkan
                     ${escapeHTML(item.name)}
 
                 </div>
@@ -349,7 +350,6 @@ function displayCart() {
 
                 <div class="product-detail">
 
-                    // Menampilkan jumlah × harga
                     ${item.quantity} x ${formatRupiah(item.price)}
 
                 </div>
@@ -359,7 +359,6 @@ function displayCart() {
 
             <div class="subtotal">
 
-                // Menampilkan subtotal dalam Rupiah
                 ${formatRupiah(subtotal)}
 
             </div>
@@ -367,7 +366,6 @@ function displayCart() {
 
             <div class="actions">
 
-                // Tombol untuk mengedit barang
                 <button
                     class="edit-btn"
                     onclick="editProduct(${index})"
@@ -375,8 +373,6 @@ function displayCart() {
                     ✏️
                 </button>
 
-
-                // Tombol untuk menghapus barang
                 <button
                     class="delete-btn"
                     onclick="deleteProduct(${index})"
