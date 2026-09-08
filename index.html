@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kasir</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!--
+    Script auth.js dimuat paling awal dan langsung dijalankan
+    (lihat tag <script> kecil di bawah) untuk mengecek apakah
+    user sudah login. Kalau belum, browser akan langsung
+    dialihkan ke login.html SEBELUM isi halaman kasir sempat
+    terlihat oleh orang yang belum login.
+-->
+<script src="auth.js"></script>
+<script>
+    // requireLogin() ada di auth.js.
+    // Jika belum ada sesi login, fungsi ini akan langsung
+    // mengarahkan (redirect) ke login.html
+    const currentSession = requireLogin();
+</script>
+
+<div class="container">
+
+    <!-- ================= KASIR ================= -->
+    <div class="kasir">
+
+        <!-- BARIS AKUN: menampilkan siapa yang sedang login + tombol logout -->
+        <div class="account-bar">
+            <span id="loggedInAs">Login sebagai: -</span>
+            <button class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+
+        <h1>🛒 Sistem Kasir</h1>
+        <p class="subtitle">Kelola belanja dengan mudah</p>
+
+        <!-- INPUT BARANG -->
+        <div class="input-area">
+
+            <div class="input-group">
+                <label>Nama Pembeli</label>
+                <input
+                    type="text"
+                    id="buyerName"
+                    placeholder="Masukkan nama pembeli"
+                >
+            </div>
+
+            <div class="input-group">
+                <label>Nama Barang</label>
+                <input
+                    type="text"
+                    id="productInput"
+                    placeholder="Ketik atau pilih nama barang"
+                    list="productDatalist"
+                >
+                <!--
+                    <datalist> ini membuat input di atas jadi
+                    "autocomplete": saat user mengetik, muncul
+                    saran nama barang. Isi <option> di dalamnya
+                    diisi OTOMATIS oleh script.js (fungsi
+                    populateProductDatalist()) berdasarkan
+                    daftar `products`, jadi kalau kamu menambah
+                    barang baru di script.js, saran ini ikut
+                    bertambah tanpa perlu edit HTML.
+                -->
+                <datalist id="productDatalist"></datalist>
+            </div>
+
+            <div class="input-group jumlah">
+                <label>Jumlah</label>
+                <input
+                    type="number"
+                    id="quantityInput"
+                    min="1"
+                    value="1"
+                >
+            </div>
+
+            <button class="add-btn" onclick="addProduct()">
+                + Add
+            </button>
+
+        </div>
+
+        <!-- DAFTAR BELANJA -->
+        <div class="shopping-list">
+
+            <h2>Daftar Belanja</h2>
+
+            <div id="cartContainer"></div>
+
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total-area">
+            <span>Total</span>
+            <strong id="total">Rp0</strong>
+        </div>
+
+        <!-- PEMBAYARAN -->
+        <div class="payment-area">
+
+            <h2>Pembayaran</h2>
+
+            <label>Uang Pelanggan</label>
+
+            <input
+                type="text"
+                id="customerMoney"
+                placeholder="Masukkan uang pelanggan"
+                oninput="calculateChange()"
+            >
+
+            <div class="change">
+
+                <span>Kembalian</span>
+
+                <strong id="change">
+                    Rp0
+                </strong>
+
+            </div>
+
+        </div>
+
+        <button class="pay-btn" onclick="pay()">
+            💳 Bayar
+        </button>
+
+    </div>
+
+
+    <!-- ================= RIWAYAT ================= -->
+    <div class="history-card">
+
+        <div class="history-header">
+
+            <div>
+                <h2>
+                    Riwayat Pembayaran
+                    <img src="img/to-do-list.png" alt="">
+                </h2>
+
+                <p>
+                    Transaksi yang sudah berhasil dibayar
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="search-row">
+
+            <input
+                type="text"
+                id="input-box"
+                placeholder="Cari nama pembeli..."
+                oninput="searchTasks()"
+            >
+
+            <button type="button" onclick="searchTasks()">
+                🔍 Cari
+            </button>
+
+        </div>
+
+
+        <!-- LIST RIWAYAT -->
+        <div
+            id="list-container"
+            class="history-list"
+        ></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

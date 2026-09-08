@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistem Kasir</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-card">
+
+    <h1>🔐 Login Kasir</h1>
+    <p class="subtitle">Masuk untuk mulai transaksi</p>
+
+    <!-- Pesan error akan muncul di sini saat login gagal -->
+    <div id="authMessage" class="auth-message"></div>
+
+    <!--
+        PENTING: input dibungkus <form> supaya tombol Enter
+        bisa ditangkap dengan cara yang benar dan TIDAK
+        membuat browser mencoba reload/submit halaman ke
+        alamatnya sendiri (itu penyebab layar "kedap-kedip"
+        saat pakai <input> tanpa <form>).
+
+        Atribut onsubmit di bawah ini:
+        1. event.preventDefault() -> mencegah form benar-benar
+           mengirim data / me-reload halaman
+        2. handleLogin() -> baru menjalankan proses login kita
+        3. return false -> jaga-jaga tambahan biar submit
+           default browser tetap dibatalkan
+    -->
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label>Username</label>
+            <input
+                type="text"
+                id="loginUsername"
+                placeholder="Masukkan username"
+                autocomplete="username"
+            >
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+            >
+        </div>
+
+        <!--
+            type="submit" di sini sengaja dipakai (bukan onclick biasa)
+            supaya tombol Enter di keyboard otomatis memicu event
+            "submit" pada <form> di atas, lalu ditangani oleh
+            onsubmit="..." tadi. Jadi klik tombol maupun tekan Enter
+            hasilnya SAMA, tidak perlu listener tambahan lagi.
+        -->
+        <button type="submit" class="pay-btn">
+            Masuk
+        </button>
+
+    </form>
+
+    <p class="auth-hint">
+        Akun bawaan: <b>admin</b> / <b>admin123</b>
+        atau <b>kasir</b> / <b>kasir123</b>
+    </p>
+
+</div>
+
+<!-- auth.js dimuat duluan karena berisi logic login -->
+<script src="auth.js"></script>
+<script>
+
+    // ========================================================
+    // PROSES LOGIN (dipanggil dari event "submit" form di atas)
+    // ========================================================
+
+    let loginInProgress = false;
+
+    function handleLogin(event) {
+
+        event.preventDefault();
+
+        // Prevent Enter plus click from processing the form twice.
+        if (loginInProgress) {
+            return false;
+        }
+
+        // Mengambil elemen tempat menampilkan pesan error
+        const messageBox = document.getElementById("authMessage");
+
+        // Mengambil nilai username & password yang diketik user
+        const username = document.getElementById("loginUsername").value;
+        const password = document.getElementById("loginPassword").value;
+
+        // Memanggil fungsi loginUser() dari auth.js
+        // untuk mengecek apakah username & password benar
+        const result = loginUser(username, password);
+
+        // Jika login GAGAL, tampilkan pesan error berwarna merah
+        if (!result.success) {
+            messageBox.textContent = result.message;
+            messageBox.className = "auth-message error";
+            return;
+        }
+
+        loginInProgress = true;
+        document.querySelector("#loginForm button[type='submit']").disabled = true;
+
+        // Jika login BERHASIL, arahkan ke halaman kasir (index.html)
+        window.location.replace("index.html");
+
+        return false;
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", handleLogin);
+
+
+    // ========================================================
+    // JIKA SUDAH LOGIN, LANGSUNG MASUK KE KASIR
+    // ========================================================
+
+    // Kalau user membuka halaman login padahal sudah login
+    // sebelumnya, langsung saja arahkan ke halaman kasir
+    if (getSession()) {
+        window.location.href = "index.html";
+    }
+
+</script>
+
+</body>
+</html>
